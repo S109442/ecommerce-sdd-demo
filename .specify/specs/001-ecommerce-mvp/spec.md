@@ -1,115 +1,204 @@
-# Feature Specification: [FEATURE NAME]
+﻿# Spec 001: eCommerce MVP - 電商核心功能
 
-**Feature Branch**: `[###-feature-name]`  
-**Created**: [DATE]  
-**Status**: Draft  
-**Input**: User description: "$ARGUMENTS"
-
-## User Scenarios & Testing *(mandatory)*
-
-<!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
-  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
-  you should still have a viable MVP (Minimum Viable Product) that delivers value.
-  
-  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
-  Think of each story as a standalone slice of functionality that can be:
-  - Developed independently
-  - Tested independently
-  - Deployed independently
-  - Demonstrated to users independently
--->
-
-### User Story 1 - [Brief Title] (Priority: P1)
-
-[Describe this user journey in plain language]
-
-**Why this priority**: [Explain the value and why it has this priority level]
-
-**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
-
-**Acceptance Scenarios**:
-
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+> **Status**: Draft  
+> **Owner**: [Team/Developer Name]  
+> **Created**: 2025-11-26  
+> **Last Updated**: 2025-11-26
 
 ---
 
-### User Story 2 - [Brief Title] (Priority: P2)
+## Overview
 
-[Describe this user journey in plain language]
+### Problem Statement
+需要一個簡易電商平台，讓消費者可以瀏覽商品、加入購物車、註冊/登入會員、使用貨到付款（COD）完成結帳，並查詢訂單記錄。後台管理員需要能新增/修改/刪除商品與分類資料。
 
-**Why this priority**: [Explain the value and why it has this priority level]
+### Goals
+- ✅ 消費者可瀏覽商品列表與詳情頁
+- ✅ 消費者可將商品加入購物車並調整數量
+- ✅ 消費者可註冊帳號並登入
+- ✅ 消費者可使用貨到付款（COD）完成訂單結帳
+- ✅ 消費者可查詢自己的歷史訂單
+- ✅ 管理員可管理商品分類與商品資料（CRUD）
 
-**Independent Test**: [Describe how this can be tested independently]
-
-**Acceptance Scenarios**:
-
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-
----
-
-### User Story 3 - [Brief Title] (Priority: P3)
-
-[Describe this user journey in plain language]
-
-**Why this priority**: [Explain the value and why it has this priority level]
-
-**Independent Test**: [Describe how this can be tested independently]
-
-**Acceptance Scenarios**:
-
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+### Non-Goals (Out of Scope for MVP)
+- ❌ 線上金流整合（信用卡/第三方支付）
+- ❌ 會員等級/紅利點數系統
+- ❌ 複雜促銷規則引擎（折扣碼、滿額折扣）
+- ❌ 商品評論/評分功能
+- ❌ 物流串接（黑貓/郵局 API）
+- ❌ 電子發票整合
+- ❌ 多語系支援（僅支援繁體中文）
 
 ---
 
-[Add more user stories as needed, each with an assigned priority]
+## User Stories
 
-### Edge Cases
+### Epic 1: 商品瀏覽
+**US-001**: 作為**消費者**，我希望能瀏覽商品列表，以便找到想購買的商品。
+- **AC1**: 首頁顯示所有上架商品（分頁顯示，每頁 12 筆）
+- **AC2**: 商品卡片顯示：商品圖片、名稱、價格、庫存狀態（有貨/缺貨）
+- **AC3**: 可依分類篩選商品
+- **AC4**: 點擊商品卡片可進入商品詳情頁
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
--->
+**US-002**: 作為**消費者**，我希望能查看商品詳情，以便了解商品規格與庫存。
+- **AC1**: 顯示商品完整資訊：名稱、描述、價格、庫存數量、商品圖片
+- **AC2**: 顯示「加入購物車」按鈕（若庫存 > 0）
+- **AC3**: 若庫存 = 0，顯示「缺貨中」且按鈕禁用
+- **AC4**: 可選擇購買數量（預設 1，最大不超過庫存數量）
 
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+---
 
-## Requirements *(mandatory)*
+### Epic 2: 購物車管理
+**US-003**: 作為**消費者**，我希望能將商品加入購物車，以便稍後結帳。
+- **AC1**: 在商品詳情頁點擊「加入購物車」後，商品加入購物車
+- **AC2**: 顯示成功訊息：「已加入購物車」
+- **AC3**: 導覽列顯示購物車圖示與商品數量徽章
+- **AC4**: 若商品已在購物車，則累加數量（需檢查庫存限制）
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
--->
+**US-004**: 作為**消費者**，我希望能查看購物車內容，以便確認購買項目。
+- **AC1**: 購物車頁面顯示所有商品項目：商品名稱、單價、數量、小計
+- **AC2**: 顯示總金額
+- **AC3**: 可調整每項商品數量（1 ~ 庫存上限）
+- **AC4**: 可移除單項商品
+- **AC5**: 若購物車為空，顯示「購物車是空的」並提供「繼續購物」連結
 
-### Functional Requirements
+**US-005**: 作為**消費者**，我希望能更新購物車數量，以便調整購買量。
+- **AC1**: 可透過數量選擇器調整數量（+/- 按鈕或輸入框）
+- **AC2**: 數量變更後自動更新小計與總金額
+- **AC3**: 若調整數量超過庫存，顯示錯誤訊息：「庫存不足，僅剩 X 件」
+- **AC4**: 數量最小為 1，若刪除需使用「移除」按鈕
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+---
 
-*Example of marking unclear requirements:*
+### Epic 3: 會員註冊與登入
+**US-006**: 作為**訪客**，我希望能註冊會員帳號，以便進行結帳與查詢訂單。
+- **AC1**: 註冊表單包含欄位：Email、密碼、確認密碼、姓名、電話、地址
+- **AC2**: Email 作為登入帳號，需驗證格式與唯一性
+- **AC3**: 密碼強度要求：至少 6 字元，包含英文與數字
+- **AC4**: 註冊成功後自動登入並導向首頁
+- **AC5**: 使用 ASP.NET Core Identity 處理註冊邏輯
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+**US-007**: 作為**會員**，我希望能登入帳號，以便使用會員功能。
+- **AC1**: 登入表單包含：Email、密碼
+- **AC2**: 登入成功後導向原訪問頁面（或首頁）
+- **AC3**: 登入失敗顯示錯誤訊息：「帳號或密碼錯誤」
+- **AC4**: 導覽列顯示會員名稱與「登出」按鈕
 
-### Key Entities *(include if feature involves data)*
+**US-008**: 作為**會員**，我希望能登出帳號，以便保護隱私。
+- **AC1**: 點擊「登出」後清除登入狀態
+- **AC2**: 導向首頁並顯示「已登出」訊息
 
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+---
 
-## Success Criteria *(mandatory)*
+### Epic 4: 結帳流程（貨到付款 COD）
+**US-009**: 作為**會員**，我希望能進行結帳，以便完成購買。
+- **AC1**: 購物車頁面顯示「前往結帳」按鈕
+- **AC2**: 點擊後導向結帳頁面，需先登入（若未登入則導向登入頁）
+- **AC3**: 結帳頁面顯示訂單摘要：商品列表、總金額
+- **AC4**: 顯示收件人資訊表單：姓名、電話、收件地址（預填會員資料，可修改）
+- **AC5**: 選擇付款方式：僅提供「貨到付款（COD）」選項
+- **AC6**: 顯示「確認送出訂單」按鈕
 
-<!--
-  ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
--->
+**US-010**: 作為**會員**，我希望能送出訂單，以便完成購買流程。
+- **AC1**: 點擊「確認送出訂單」後執行以下動作（需在單一交易內）：
+  - 建立訂單記錄（包含訂單編號、會員 ID、商品明細、總金額、收件資訊）
+  - 扣減商品庫存（需檢查庫存是否足夠，使用樂觀併發或原子更新）
+  - 清空購物車
+- **AC2**: 訂單建立成功後導向訂單完成頁，顯示訂單編號與感謝訊息
+- **AC3**: 若庫存不足，顯示錯誤訊息：「商品 [名稱] 庫存不足，請調整購買數量」並中止訂單
+- **AC4**: 交易失敗時需 Rollback，記錄 Error log
 
-### Measurable Outcomes
+---
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+### Epic 5: 訂單查詢
+**US-011**: 作為**會員**，我希望能查詢我的訂單記錄，以便追蹤購買歷史。
+- **AC1**: 會員專區顯示「我的訂單」頁面
+- **AC2**: 訂單列表顯示：訂單編號、訂單日期、總金額、訂單狀態（待處理/已出貨/已完成/已取消）
+- **AC3**: 可點擊訂單編號查看詳情
+- **AC4**: 訂單依日期倒序排列（最新在前）
+
+**US-012**: 作為**會員**，我希望能查看訂單詳情，以便確認購買內容。
+- **AC1**: 顯示訂單完整資訊：訂單編號、訂單日期、訂單狀態
+- **AC2**: 顯示商品明細：商品名稱、單價、數量、小計
+- **AC3**: 顯示總金額與付款方式（貨到付款）
+- **AC4**: 顯示收件人資訊：姓名、電話、地址
+
+---
+
+### Epic 6: 後台管理（分類與商品 CRUD）
+**US-013**: 作為**管理員**，我希望能管理商品分類，以便組織商品。
+- **AC1**: 後台分類管理頁面顯示所有分類（分類名稱、商品數量）
+- **AC2**: 可新增分類（輸入分類名稱）
+- **AC3**: 可編輯分類名稱
+- **AC4**: 可刪除分類（需檢查是否有商品使用該分類，若有則禁止刪除並提示）
+- **AC5**: 需 `[Authorize(Roles = "Admin")]` 保護
+
+**US-014**: 作為**管理員**，我希望能新增商品，以便上架銷售。
+- **AC1**: 商品新增表單包含：商品名稱、描述、價格、庫存數量、分類、商品圖片（可選）
+- **AC2**: 必填欄位驗證：名稱、價格、庫存、分類
+- **AC3**: 價格需 > 0，庫存需 ≥ 0
+- **AC4**: 儲存成功後導向商品列表並顯示成功訊息
+
+**US-015**: 作為**管理員**，我希望能編輯商品資料，以便更新商品資訊。
+- **AC1**: 商品編輯表單預填現有資料
+- **AC2**: 可修改所有欄位（商品名稱、描述、價格、庫存、分類、圖片）
+- **AC3**: 儲存成功後導向商品列表並顯示成功訊息
+
+**US-016**: 作為**管理員**，我希望能刪除商品，以便下架不再販售的商品。
+- **AC1**: 商品列表顯示「刪除」按鈕
+- **AC2**: 點擊後顯示確認對話框：「確定要刪除此商品？」
+- **AC3**: 確認後刪除商品（需檢查是否有未完成訂單使用該商品，若有則建議改為「下架」而非刪除）
+- **AC4**: 刪除成功後刷新列表並顯示成功訊息
+
+**US-017**: 作為**管理員**，我希望能查看商品列表，以便管理所有商品。
+- **AC1**: 後台商品列表顯示所有商品：商品名稱、分類、價格、庫存、狀態（上架/下架）
+- **AC2**: 提供搜尋功能（依商品名稱）
+- **AC3**: 提供篩選功能（依分類）
+- **AC4**: 每筆商品顯示「編輯」與「刪除」按鈕
+
+---
+## Business Rules (High-level)
+- 購物車數量不可 < 1 或 > 庫存數量
+- 庫存 = 0 的商品不允許加入購物車或下單
+- 結帳必須登入會員，購物車不可為空
+- 下單需再次驗證庫存，且「建立訂單 + 扣庫存 + 清空購物車」必須在單一交易完成（依 Constitution 的並發/交易策略）
+- 訂單建立後需保存商品快照（名稱、單價）
+- 訂單狀態 MVP 流程：Pending → Shipped → Completed（MVP 不做退款/退貨）
+
+---
+
+## Non-Functional Requirements
+- **Performance**
+  - 商品列表 100 筆以內載入 < 2 秒（不含圖片）
+  - 金額計算與 cart 更新需有可接受的即時性（< 300ms）
+- **Security**
+  - 所有 POST/寫入操作防 CSRF
+  - Razor 輸出預設 encode，避免 XSS
+  - EF Core 參數化查詢避免 SQL Injection
+  - 訂單/結帳需 `[Authorize]`
+  - 後台需 `[Authorize(Roles="Admin")]`
+- **Quality**
+  - 商業邏輯測試覆蓋率 ≥ 80%
+  - 關鍵流程有整合測試（購物車、結帳、下單、後台 CRUD）
+  - PR 需對應 tasks 編號與 AC 驗收
+
+---
+
+## Open Questions (Future / Not in MVP)
+- 商品圖片上傳機制（本機/雲端）  
+- 訂單狀態變更是否需通知會員（Email/簡訊）  
+- 訂單匯出（CSV/Excel）  
+- 庫存不足通知管理員  
+
+> 以上皆為 MVP 後續版本再評估。
+
+---
+
+## Success Metrics
+- ✅ 消費者可完整走完購物流程（瀏覽 → 加購 → 結帳 → 查詢訂單）
+- ✅ 管理員可管理商品與分類（CRUD）
+- ✅ 無庫存超賣問題（併發測試）
+- ✅ 測試覆蓋率 ≥ 80%（Service/Domain）
+- ✅ UI 文案繁體中文
+- ✅ 通過資安檢查清單（CSRF, XSS, SQL Injection）
+
