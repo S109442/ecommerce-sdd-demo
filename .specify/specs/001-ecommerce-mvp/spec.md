@@ -1,6 +1,6 @@
 ﻿# Spec 001: eCommerce MVP - 電商核心功能
 
-> **Status**: Draft  
+> **Status**: Ratified 
 > **Owner**: [Team/Developer Name]  
 > **Created**: 2025-11-26  
 > **Last Updated**: 2025-11-26

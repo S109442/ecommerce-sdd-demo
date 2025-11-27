@@ -1,8 +1,11 @@
 ﻿# eCommerce MVP - Tasks Breakdown
 
-**Feature ID**: 001-ecommerce-mvp  
-**Status**: Draft  
-**Last Updated**: 2025-11-26
+> **Status**: Ready for Implementation  
+> **Owner**: @your-name  
+> **Created**: 2025-11-26  
+> **Last Updated**: 2025-11-27  
+> **Source Spec**: specs/001-ecommerce-mvp/spec.md (Ratified)  
+> **Source Plan**: specs/001-ecommerce-mvp/plan.md
 
 ---
 
@@ -21,7 +24,7 @@
 
 ### Tasks
 
-- [ ] **T-001**: 建立 Multi-Project Solution 骨架  
+- [x] **T-001**: 建立 Multi-Project Solution 骨架  
   **Goal**: 建立 `eCommerce.sln` 及四個專案（Web/Application/Domain/Infrastructure）與測試專案  
   **Files**:
   - `eCommerce.sln`

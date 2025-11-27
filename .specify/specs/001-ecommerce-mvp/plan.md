@@ -1,4 +1,9 @@
 # eCommerce MVP - Implementation Plan (Plan)
+> **Status**: Draft (derived from ratified spec)  
+> **Owner**: @your-name  
+> **Created**: 2025-11-26  
+> **Last Updated**: 2025-11-27  
+> **Source Spec**: specs/001-ecommerce-mvp/spec.md (Ratified)
 
 ## Summary
 使用 ASP.NET Core 8 MVC + EF Core + Identity 實作多專案分層架構的電商 MVP，涵蓋商品瀏覽、訪客/會員購物車、COD 結帳、訂單查詢與後台商品/分類 CRUD，透過 TDD 確保交易一致性與 ≥80% 商業邏輯測試覆蓋率。
