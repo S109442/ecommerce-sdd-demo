@@ -41,7 +41,7 @@
   - 測試專案引用 xUnit + Moq + FluentAssertions
   - `dotnet build` 成功
 
-- [ ] **T-002**: 設定 EF Core + SQL Server LocalDB  
+- [x] **T-002**: 設定 EF Core + SQL Server LocalDB  
   **Goal**: 配置 `ApplicationDbContext` 與資料庫連線字串  
   **Files**:
   - `src/eCommerce.Infrastructure/Data/ApplicationDbContext.cs`
