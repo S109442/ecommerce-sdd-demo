@@ -53,7 +53,7 @@
   - ConnectionString 配置在 `appsettings.json`
   - DI 註冊 `AddDbContext<ApplicationDbContext>`
 
-- [ ] **T-003**: 設定 ASP.NET Core Identity  
+- [x] **T-003**: 設定 ASP.NET Core Identity  
   **Goal**: 整合 Identity 與 `ApplicationUser`  
   **Files**:
   - `src/eCommerce.Infrastructure/Identity/ApplicationUser.cs`
@@ -64,7 +64,7 @@
   - `AddDefaultIdentity<ApplicationUser>` 註冊
   - 密碼策略：RequireDigit=true, RequiredLength=8
 
-- [ ] **T-004**: 設定 Session Middleware  
+- [x] **T-004**: 設定 Session Middleware  
   **Goal**: 啟用 Session 支援訪客購物車  
   **Files**:
   - `src/eCommerce.Web/Program.cs`

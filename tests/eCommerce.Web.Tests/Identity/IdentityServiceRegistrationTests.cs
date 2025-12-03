@@ -1,6 +1,7 @@
 using eCommerce.Infrastructure.Identity;
 using FluentAssertions;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace eCommerce.Web.Tests.Identity;

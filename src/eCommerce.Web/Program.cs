@@ -40,6 +40,19 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 })
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
+// 註冊 Session 服務
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest  // Development: 允許 HTTP
+        : CookieSecurePolicy.Always;         // Production: 強制 HTTPS
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.IsEssential = true; // 符合 GDPR,Session Cookie 為必要功能
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -55,7 +68,9 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseAuthentication(); // 必須在 UseAuthorization 之前
+app.UseSession();
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
